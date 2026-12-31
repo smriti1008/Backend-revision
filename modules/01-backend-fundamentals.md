@@ -82,6 +82,20 @@ HTTP vs HTTPS: HTTPS uses TLS, protecting confidentiality and integrity in trans
 
 Save as server.mjs and run `node server.mjs`.
 
+Code stepvise explanation: 1. Import the HTTP module - http is a built-in Node.js module, provides functionality for creating HTTP servers.
+                           2. Create an HTTP server - http.createServer() creates an HTTP server. It accepts a callback function that executes                                whenever the server receives an HTTP request.
+                           3. Check the requested route - This condition checks two things:
+                                                        - Is the HTTP method GET?
+                                                        - Is the requested path /health?
+                                                          Both conditions must be true.
+                           4. Set the response status and headers 
+                           5. Send the response - There are three things happening here:
+                                                - JSON.stringify() converts a JavaScript object into a JSON string.
+                                                - res.end() sends the response body and finishes the response.
+                                                - return exits the callback function, preventing the remaining code from executing.
+                           6. Handle invalid routes - If the previous condition is false, the server returns a 404 Not Found response.
+                           7. Start the server
+                           
 ```js
 import http from 'node:http';
 
