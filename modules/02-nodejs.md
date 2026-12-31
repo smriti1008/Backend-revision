@@ -2,7 +2,46 @@
 
 ## Architecture
 
-Node.js is a JavaScript runtime, not a language or a framework. V8 executes JavaScript. Node's native bindings expose APIs like filesystem and networking. libuv supplies the event loop and asynchronous I/O facilities, including a worker pool for selected operations.
+Node.js is a JavaScript runtime, not a language or a framework. V8 executes JavaScript. Node's native bindings expose APIs like filesystem and networking.
+Libuv is an open-source, cross-platform C library that provides Node.js with an event loop, asynchronous I/O and a thread pool.
+
+```js
+import fs from 'node:fs';
+console.log("Start");
+fs.readFile("data.txt", "utf8", (err, data) => {
+    console.log(data);
+});
+console.log("End");
+```
+In above code:
+How libuv works internally
+1. V8 executes console.log("Start").
+2. Node.js encounters the asynchronous fs.readFile() operation.
+3. libuv delegates filesystem work to its thread pool.
+4. The main JavaScript thread continues executing and prints End.
+5. The filesystem operation finishes.
+6. The event loop facilitates execution of the callback on the main JavaScript thread.
+7. The file contents are printed.
+
+Instead of waiting for the file to be read, Node.js continues executing other code. This is called non-blocking I/O.
+
+What is the libuv thread pool?
+libuv maintains a thread pool that has 4 worker threads by default.
+
+It handles operations such as:
+- Asynchronous filesystem operations
+- Certain DNS operations, such as dns.lookup()
+- Cryptographic operations
+- Compression operations
+Not every asynchronous operation uses the thread pool. Network I/O generally uses the operating system's asynchronous I/O mechanisms.
+
+It allows Node.js to handle multiple operations concurrently without blocking the main JavaScript thread.
+
+Is Node.js single-threaded or multithreaded?
+This is a very common interview question.
+
+Node.js executes JavaScript on a single main thread by default. However, internally, it can use multiple threads through libuv and other runtime components.
+Therefore, single-threaded JavaScript execution does not mean single-threaded Node.js architecture.
 
 JavaScript on a typical Node process executes on one main thread. That does not mean every underlying operation is single-threaded. I/O can be handled by OS facilities, and tasks such as some filesystem and crypto operations use a worker pool.
 
