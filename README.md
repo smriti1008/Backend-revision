@@ -29,18 +29,6 @@ A revision-first guide for developers who have already built MERN applications. 
 4. Complete the exercise. Revisit concepts you could not explain.
 5. Build the [Task API practice project](practice/README.md), then extend it using the modules.
 
-## 7-day plan (about 4–5 hours each day)
-
-| Day | Modules | Deliverable |
-|---|---|---|
-| 1 | 1–3 | Basic server with middleware |
-| 2 | 4–6 | Persistent CRUD API |
-| 3 | 7–8 | Protected routes and structured errors |
-| 4 | 9–10 | Security checklist and pagination |
-| 5 | 11 | Routes/controllers/services refactor |
-| 6 | 12 | Design asynchronous reviews and live updates |
-| 7 | 13–14 | Tests, deployment and mock interview |
-
 ## Setup
 
 Use a maintained Node.js LTS release (Node 22 or later is suitable for these examples). Most chapters use ES modules; add `"type": "module"` in package.json or use .mjs files. Install only the dependencies a chapter requires. Code blocks are instructional snippets unless explicitly presented as a complete runnable file; data models, imports and environment setup are sometimes assumed.
